@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <title>Nadeem & Shabreen · Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            silk: { ivory: '#FDFBF7', cream: '#F7EFE2', blush: '#FAF0EE' },
+            gold: { DEFAULT: '#D4AF37', antique: '#B8860B', metallic: '#9E741E' },
+            crimson: '#6E1423',
+            rose: '#D98A8C',
+            espresso: '#2C221E',
+          },
+          fontFamily: {
+            arabic: ['Amiri', 'serif'],
+            display: ['Cinzel', 'Cormorant Garamond', 'serif'],
+            body: ['"Plus Jakarta Sans"', 'sans-serif'],
+            script: ['Cormorant Garamond', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-body text-espresso antialiased overflow-x-hidden min-h-screen">
+  <div class="silk-bg fixed inset-0 z-0" aria-hidden="true"></div>
+  <canvas id="petals-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[200] opacity-0 transition-opacity duration-500" aria-hidden="true"></canvas>
+
+  <div class="fixed inset-0 z-[2] pointer-events-none overflow-hidden" aria-hidden="true">
+    <svg class="mandala-watermark absolute left-1/2 top-[32%] -translate-x-1/2 -translate-y-1/2 w-[min(95vw,540px)] h-[min(95vw,540px)]" viewBox="0 0 400 400" fill="none" stroke="#B8860B" stroke-width="0.55">
+      <g class="mandala-watermark-spin">
+        <circle cx="200" cy="200" r="175" opacity="0.5"/>
+        <circle cx="200" cy="200" r="125" opacity="0.55"/>
+        <path d="M200 28 L216 85 L275 85 L225 122 L242 180 L200 145 L158 180 L175 122 L125 85 L184 85 Z" opacity="0.6"/>
+        <path d="M200 372 L216 315 L275 315 L225 278 L242 220 L200 255 L158 220 L175 278 L125 315 L184 315 Z" opacity="0.6"/>
+        <circle cx="200" cy="200" r="32" opacity="0.65"/>
+      </g>
+    </svg>
+
+    <svg class="garland garland-tl absolute top-0 left-0 w-36 sm:w-48 h-auto text-gold-antique/55" viewBox="0 0 200 220" fill="none">
+      <g class="garland-sway">
+        <path d="M8 12 Q60 8 95 45 Q130 82 160 120" stroke="currentColor" stroke-width="0.9" opacity="0.7"/>
+        <ellipse cx="95" cy="48" rx="14" ry="10" fill="#D98A8C" opacity="0.45" transform="rotate(-25 95 48)"/>
+        <ellipse cx="130" cy="72" rx="11" ry="8" fill="#6E1423" opacity="0.35" transform="rotate(15 130 72)"/>
+        <circle cx="72" cy="38" r="5" fill="#B8860B" opacity="0.4"/>
+        <path d="M58 55 Q48 42 62 35" stroke="#B8860B" stroke-width="0.6" opacity="0.5"/>
+        <ellipse cx="155" cy="95" rx="12" ry="9" fill="#D98A8C" opacity="0.4" transform="rotate(-10 155 95)"/>
+      </g>
+    </svg>
+    <svg class="garland garland-tr absolute top-0 right-0 w-36 sm:w-48 h-auto text-gold-antique/55 scale-x-[-1]" viewBox="0 0 200 220" fill="none">
+      <g class="garland-sway garland-sway-delay">
+        <path d="M8 12 Q60 8 95 45 Q130 82 160 120" stroke="currentColor" stroke-width="0.9" opacity="0.7"/>
+        <ellipse cx="95" cy="48" rx="14" ry="10" fill="#D98A8C" opacity="0.45" transform="rotate(-25 95 48)"/>
+        <ellipse cx="130" cy="72" rx="11" ry="8" fill="#6E1423" opacity="0.35" transform="rotate(15 130 72)"/>
+        <circle cx="72" cy="38" r="5" fill="#B8860B" opacity="0.4"/>
+        <ellipse cx="155" cy="95" rx="12" ry="9" fill="#D98A8C" opacity="0.4"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Intro -->
+  <div id="intro-overlay" class="intro-silk fixed inset-0 z-[100] flex items-center justify-center" role="dialog" aria-label="Opening sequence">
+    <div class="intro-inner relative z-10 px-5 sm:px-6 text-center max-w-2xl w-full">
+      <p id="bismillah-text" class="font-arabic bismillah-rtl-reveal" dir="rtl" lang="ar">
+        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+      </p>
+      <div class="intro-sheen mt-10 mx-auto h-px w-52 sm:w-64 bg-gradient-to-r from-transparent via-[#7a5a1a] to-transparent"></div>
+    </div>
+  </div>
+
+  <button type="button" id="replay-intro" class="replay-pill fixed top-4 right-4 z-50 flex items-center gap-2 px-3.5 py-2 rounded-full border border-gold-antique/35 bg-white/70 backdrop-blur-sm text-gold-metallic text-[10px] uppercase tracking-widest opacity-0 pointer-events-none shadow-sm" aria-label="Replay intro">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4v6h6"/><path d="M5.5 12a7 7 0 1 0 1.4-4.2L6 10"/></svg>
+    Replay
+  </button>
+
+  <main id="main-content" class="relative z-10 opacity-0">
+    <header class="hero-cover reveal-on-scroll px-6 flex flex-col items-center">
+      <div class="hero-cover-inner w-full flex flex-col items-center justify-center">
+        <div class="crest-wrap relative m-0 p-0 bg-transparent border-0 shadow-none">
+          <img
+            id="crest-logo"
+            src="monogram.png"
+            alt="Nadeem and Shabreen wedding crest monogram"
+            width="280"
+            height="280"
+            style="mix-blend-mode: multiply;"
+            class="crest-image block w-[min(88vw,22rem)] sm:w-[min(78vw,26rem)] md:w-[28rem] h-auto mx-auto"
+          />
+        </div>
+      </div>
+      <div class="hero-scroll-hint flex flex-col items-center gap-2 text-gold-metallic/50">
+        <span class="text-[9px] uppercase tracking-[0.45em]">Scroll</span>
+        <svg class="w-5 h-8 text-gold-antique/50 animate-bounce" viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="1"><path d="M10 4v20M4 18l6 6 6-6"/></svg>
+      </div>
+    </header>
+
+    <section id="invite-start" class="reveal-on-scroll px-6 max-w-lg mx-auto text-center pb-12 w-full">
+      <p class="font-display italic text-espresso/75 text-[0.9rem] sm:text-base leading-snug sm:leading-relaxed mb-8 text-pretty max-w-[21rem] sm:max-w-md mx-auto">
+        Alhamdulillah! By the infinite Grace and Mercy of Allah (SWT), I
+      </p>
+      <h1 class="font-display text-2xl sm:text-4xl font-semibold crimson-gold-text tracking-[0.06em] sm:tracking-[0.1em] uppercase mb-6 mx-auto max-w-full break-words">
+        A. Nadeem Ahmed
+      </h1>
+      <p class="text-espresso/65 text-[0.9rem] sm:text-base leading-snug sm:leading-relaxed max-w-[21rem] sm:max-w-md mx-auto mb-8 font-light text-pretty">
+        cordially invite you to join me in the blessed occasion of my marriage with
+      </p>
+      <h2 class="font-display text-2xl sm:text-4xl font-semibold crimson-gold-text tracking-[0.06em] sm:tracking-[0.1em] uppercase mb-5 mx-auto max-w-full break-words">
+        S. Shabreen Kouser
+      </h2>
+      <svg class="filigree-divider mx-auto w-full max-w-md h-10 text-gold-antique/60" viewBox="0 0 400 40" fill="none" stroke="currentColor" stroke-width="0.7" aria-hidden="true">
+        <path d="M0 20 H150 M250 20 H400"/>
+        <path d="M160 20 Q180 6 200 20 Q220 34 240 20"/>
+        <circle cx="200" cy="20" r="2.5" fill="#D98A8C" opacity="0.8"/>
+      </svg>
+    </section>
+
+    <div class="reveal-on-scroll px-6 max-w-lg mx-auto text-center pb-4 pt-3">
+      <p class="insha-allah-heading font-display font-bold text-crimson text-sm sm:text-lg tracking-[0.22em] uppercase">
+        Insha Allah
+      </p>
+    </div>
+
+    <div class="reveal-on-scroll flex justify-center px-6 py-1">
+      <svg class="w-6 h-12 text-gold-antique/40" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="0.75"><path d="M12 0 Q3 14 12 28 Q21 14 12 0 M12 28 V48"/></svg>
+    </div>
+
+    <section class="reveal-on-scroll relative px-6 max-w-lg mx-auto pb-16">
+      <div class="timeline-thread absolute left-1/2 top-10 bottom-10 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-gold-antique/35 to-transparent" aria-hidden="true"></div>
+
+      <article class="mihrab-frame relative mb-20">
+        <svg class="mihrab-arch absolute inset-x-0 top-0 w-full h-full pointer-events-none text-gold-antique/50" viewBox="0 0 360 320" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="0.7">
+          <path d="M24 300 L24 118 Q180 22 336 118 L336 300"/>
+          <path d="M40 300 L40 130 Q180 52 320 130 L320 300" stroke-width="0.45" opacity="0.55"/>
+        </svg>
+        <div class="relative z-10 px-6 sm:px-10 pt-16 pb-11 text-center silk-arch-panel royal-event-card overflow-hidden">
+          <span class="timeline-node absolute left-1/2 -top-1 -translate-x-1/2 z-20 w-2 h-2 rounded-full bg-gold-antique shadow-node"></span>
+          <span class="arch-crest absolute left-1/2 -top-0.5 -translate-x-1/2 z-20 text-gold-antique" aria-hidden="true">☪</span>
+          <svg class="card-lattice absolute inset-0 w-full h-full pointer-events-none text-gold-antique" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <pattern id="nikah-lattice" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M0 12h24M12 0v24M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="0.35"/>
+                <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#nikah-lattice)"/>
+          </svg>
+          <svg class="card-flourish card-flourish-tl pointer-events-none" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 55 Q8 20 40 8 Q25 28 18 50" fill="none" stroke="#B88928" stroke-width="0.7" opacity="0.45"/><circle cx="14" cy="48" r="4" fill="#D98A8C" opacity="0.35"/><path d="M20 62 Q32 58 38 70" fill="none" stroke="#B88928" stroke-width="0.6" opacity="0.4"/></svg>
+          <svg class="card-flourish card-flourish-br pointer-events-none" viewBox="0 0 80 80" aria-hidden="true"><path d="M72 25 Q72 60 40 72 Q55 52 62 30" fill="none" stroke="#B88928" stroke-width="0.7" opacity="0.45"/><circle cx="66" cy="32" r="4" fill="#6E1423" opacity="0.28"/><path d="M60 18 Q48 22 42 10" fill="none" stroke="#D98A8C" stroke-width="0.6" opacity="0.45"/></svg>
+          <div class="relative z-10">
+            <h3 class="event-title font-display uppercase mb-6">
+              <span class="event-title-rule">✦ NIKAH ✦</span>
+            </h3>
+            <p class="event-datetime font-display text-sm sm:text-base text-crimson/90 font-medium mb-3">Sunday, 10th January 2027 at 11:30 AM</p>
+            <p class="event-venue text-sm text-[#4A342E] mb-9 flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-gold-antique shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              Chowk Masjid, Pernambut
+            </p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Chowk+Masjid%2C+Pernambut" target="_blank" rel="noopener noreferrer" class="pill-btn">View Masjid Location</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="mihrab-frame relative">
+        <svg class="mihrab-arch absolute inset-x-0 top-0 w-full h-full pointer-events-none text-gold-antique/50" viewBox="0 0 360 320" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="0.7">
+          <path d="M24 300 L24 118 Q180 22 336 118 L336 300"/>
+          <path d="M40 300 L40 130 Q180 52 320 130 L320 300" stroke-width="0.45" opacity="0.55"/>
+        </svg>
+        <div class="relative z-10 px-6 sm:px-10 pt-16 pb-11 text-center silk-arch-panel royal-event-card overflow-hidden">
+          <span class="timeline-node absolute left-1/2 -top-1 -translate-x-1/2 z-20 w-2 h-2 rounded-full bg-gold-antique shadow-node"></span>
+          <span class="arch-crest absolute left-1/2 -top-0.5 -translate-x-1/2 z-20 text-gold-antique" aria-hidden="true">☪</span>
+          <svg class="card-lattice absolute inset-0 w-full h-full pointer-events-none text-gold-antique" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <pattern id="valima-lattice" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M0 12h24M12 0v24M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="0.35"/>
+                <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#valima-lattice)"/>
+          </svg>
+          <svg class="card-flourish card-flourish-tl pointer-events-none" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 55 Q8 20 40 8 Q25 28 18 50" fill="none" stroke="#B88928" stroke-width="0.7" opacity="0.45"/><circle cx="14" cy="48" r="4" fill="#D98A8C" opacity="0.35"/><path d="M20 62 Q32 58 38 70" fill="none" stroke="#B88928" stroke-width="0.6" opacity="0.4"/></svg>
+          <svg class="card-flourish card-flourish-br pointer-events-none" viewBox="0 0 80 80" aria-hidden="true"><path d="M72 25 Q72 60 40 72 Q55 52 62 30" fill="none" stroke="#B88928" stroke-width="0.7" opacity="0.45"/><circle cx="66" cy="32" r="4" fill="#6E1423" opacity="0.28"/><path d="M60 18 Q48 22 42 10" fill="none" stroke="#D98A8C" stroke-width="0.6" opacity="0.45"/></svg>
+          <div class="relative z-10">
+            <h3 class="event-title font-display uppercase mb-6">
+              <span class="event-title-rule">✦ VALIMA ✦</span>
+            </h3>
+            <p class="event-datetime font-display text-sm sm:text-base text-crimson/90 font-medium mb-3 uppercase tracking-wide">ON SAME DAY</p>
+            <p class="event-venue text-sm text-[#4A342E] mb-9 flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-gold-antique shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              Shaad Function Hall, Pernambut
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+              <a href="https://maps.app.goo.gl/uX3LgM4Y9m8B8a6P8" target="_blank" rel="noopener noreferrer" class="pill-btn">Open Valima Map</a>
+              <button type="button" id="open-qr-modal" class="pill-btn">Venue QR</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="reveal-on-scroll px-6 pb-28 max-w-3xl mx-auto text-center">
+      <p class="text-[10px] sm:text-xs uppercase tracking-[0.45em] text-gold-metallic mb-3">Counting the Moments</p>
+      <h3 class="font-display text-2xl sm:text-4xl tracking-[0.18em] text-crimson mb-12">Until We Meet</h3>
+
+      <div id="countdown" class="countdown-row" aria-live="polite">
+        <div class="count-unit">
+          <div class="count-num-pill">
+            <span class="font-display countdown-gradient count-num tabular-nums" data-unit="days">00</span>
+          </div>
+          <span class="count-label">Days</span>
+        </div>
+        <div class="count-sep" aria-hidden="true">:</div>
+        <div class="count-unit">
+          <div class="count-num-pill">
+            <span class="font-display countdown-gradient count-num tabular-nums" data-unit="hours">00</span>
+          </div>
+          <span class="count-label">Hours</span>
+        </div>
+        <div class="count-sep" aria-hidden="true">:</div>
+        <div class="count-unit">
+          <div class="count-num-pill">
+            <span class="font-display countdown-gradient count-num tabular-nums" data-unit="minutes">00</span>
+          </div>
+          <span class="count-label">Minutes</span>
+        </div>
+        <div class="count-sep" aria-hidden="true">:</div>
+        <div class="count-unit">
+          <div class="count-num-pill">
+            <span class="font-display countdown-gradient count-num tabular-nums" data-unit="seconds">00</span>
+          </div>
+          <span class="count-label">Seconds</span>
+        </div>
+      </div>
+
+      <p class="mt-10 text-xs sm:text-sm text-espresso/55 tracking-widest flex items-center justify-center gap-3">
+        <span class="text-rose">✦</span>
+        10 January 2027 · 11:30 AM
+        <span class="text-rose">✦</span>
+      </p>
+
+      <div class="relative mt-12 flex justify-center">
+        <button type="button" id="calendar-toggle" class="calendar-main-btn">Add to Calendar</button>
+        <div id="calendar-menu" class="calendar-menu hidden absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-full max-w-xs rounded-2xl border border-gold-antique/25 bg-silk-ivory/95 backdrop-blur-xl shadow-lg overflow-hidden z-20">
+          <button type="button" data-calendar="google" class="menu-item">Google Calendar</button>
+          <button type="button" data-calendar="ics" class="menu-item border-t border-gold-antique/15">Apple / Outlook (.ics)</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="reveal-on-scroll host-signoff px-6 pb-16 pt-10 max-w-lg mx-auto text-center w-full">
+      <p class="signoff-caption font-display uppercase text-[#9c855a]">With Warm Regards</p>
+      <p class="signoff-name">Nadeem Ahmed</p>
+      <p class="signoff-caption font-display uppercase text-[#9c855a] mt-1">Host &amp; Inviter</p>
+    </footer>
+  </main>
+
+  <div id="qr-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-6 bg-silk-cream/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal-panel rounded-2xl p-8 max-w-sm w-full relative">
+      <button type="button" id="close-qr-modal" class="absolute top-3 right-4 text-espresso/40 hover:text-espresso text-2xl leading-none" aria-label="Close">&times;</button>
+      <h4 id="qr-modal-title" class="font-display text-crimson text-center text-sm tracking-[0.3em] mb-6">Valima Venue</h4>
+      <div class="bg-white rounded-xl p-5 border border-gold-antique/20 shadow-sm">
+        <div id="qr-code-container" class="flex justify-center min-h-[200px]"></div>
+        <p class="text-center text-xs font-semibold text-espresso mt-4">Shaad Function Hall</p>
+        <p class="text-center text-[11px] text-espresso/55">Pernambut, Tamil Nadu</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
