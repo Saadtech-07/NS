@@ -68,6 +68,45 @@ body {
   mix-blend-mode: multiply;
 }
 
+.hero-blessing {
+  max-width: 20rem;
+  margin: 1.15rem auto 0;
+  color: #5b1020;
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: clamp(0.95rem, 4vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.auto-scroll-feedback {
+  position: fixed;
+  z-index: 120;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 4.25rem;
+  height: 4.25rem;
+  place-items: center;
+  border: 1px solid rgba(253, 251, 247, 0.35);
+  border-radius: 50%;
+  background: rgba(44, 34, 30, 0.82);
+  color: var(--silk-ivory);
+  font-size: 1.75rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.auto-scroll-feedback.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 .insha-allah-heading {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
 }
@@ -91,19 +130,15 @@ body {
   font-size: clamp(2.85rem, 11vw, 4rem);
   font-weight: 400;
   line-height: 1.1;
-  color: #d4af37;
+  color: #5b1020;
   background: none;
   -webkit-background-clip: unset;
   background-clip: unset;
-  text-shadow: 0 2px 12px rgba(184, 134, 11, 0.22);
+  text-shadow: 0 2px 12px rgba(91, 16, 32, 0.18);
 }
 
 /* Mobile: full-screen crest cover after Bismillah — scroll for invitation */
 @media (max-width: 767px) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-
   .hero-cover {
     height: 100svh;
     min-height: 100svh;
@@ -112,18 +147,18 @@ body {
     padding-bottom: 0;
     box-sizing: border-box;
     overflow: hidden;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
     justify-content: flex-start;
   }
 
-  .hero-cover-inner {
+  .hero-cover .hero-cover-inner {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
+    width: calc(100% + 3rem);
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
   }
 
   .hero-scroll-hint {
@@ -133,7 +168,70 @@ body {
   }
 
   #invite-start {
-    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding-bottom: 0;
+  }
+
+  #event-scene,
+  #countdown-scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100svh;
+  }
+
+  #event-scene > section {
+    padding-bottom: 1rem;
+  }
+
+  #event-scene .mihrab-frame {
+    min-height: 0px;
+    margin-bottom: 1.25rem;
+  }
+
+  #event-scene .royal-event-card {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  #event-scene .event-title {
+    margin-bottom: 1rem;
+  }
+
+  #event-scene .event-venue {
+    margin-bottom: 1.25rem;
+  }
+
+  #event-scene .event-actions .pill-btn {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+  }
+
+}
+
+@media (max-width: 767px) and (max-height: 740px) {
+  #countdown-scene > section {
+    padding-bottom: 4rem;
+  }
+
+  #countdown-scene .countdown-title {
+    margin-bottom: 2rem;
+  }
+
+  #countdown-scene .countdown-date,
+  #countdown-scene .countdown-calendar {
+    margin-top: 1.5rem;
+  }
+
+  #countdown-scene .host-signoff {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 }
 
@@ -149,21 +247,38 @@ body {
 }
 
 .crimson-gold-text {
-  background: linear-gradient(120deg, #6e1423 0%, #9e741e 38%, #b8860b 62%, #6e1423 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: nameSheen 8s ease-in-out infinite;
+  color: #4a0d19;
+  background: none;
+  font-weight: 700;
+  -webkit-text-fill-color: currentColor;
 }
 
-@keyframes nameSheen {
-  0%, 100% { background-position: 0% center; }
-  50% { background-position: 100% center; }
+[class~="text-espresso/75"] {
+  color: rgba(44, 34, 30, 0.96);
+}
+
+[class~="text-espresso/65"] {
+  color: rgba(44, 34, 30, 0.92);
+}
+
+[class~="text-espresso/55"] {
+  color: rgba(44, 34, 30, 0.88);
+}
+
+[class~="text-espresso/40"] {
+  color: rgba(44, 34, 30, 0.8);
+}
+
+.host-signoff .signoff-caption {
+  color: #6e5425;
+}
+
+.hero-scroll-hint {
+  color: #5b1020;
 }
 
 .countdown-gradient {
-  background: linear-gradient(165deg, #9e741e 0%, #6e1423 45%, #b8860b 100%);
+  background: linear-gradient(165deg, #783b0d 0%, #57101d 45%, #784300 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -217,7 +332,7 @@ body {
   font-size: clamp(0.5rem, 2.2vw, 0.625rem);
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: rgba(44, 34, 30, 0.48);
+  color: rgba(44, 34, 30, 0.7);
 }
 
 .count-sep {
@@ -227,7 +342,7 @@ body {
   font-family: Cinzel, 'Cormorant Garamond', serif;
   font-size: clamp(1rem, 3.5vw, 1.75rem);
   line-height: 1;
-  color: rgba(184, 134, 11, 0.45);
+  color: rgba(126, 86, 13, 0.75);
   font-weight: 300;
 }
 
@@ -389,12 +504,19 @@ body {
   font-size: 1.05rem;
   line-height: 1.3;
   letter-spacing: 0.1em;
-  background: linear-gradient(120deg, #6e1423 0%, #9e741e 42%, #b8860b 68%, #6e1423 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.5));
+  color: #5b1020;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.event-datetime {
+  font-weight: 600;
+}
+
+.event-venue {
+  color: #392722;
+  font-weight: 500;
 }
 
 @media (min-width: 640px) {
@@ -489,7 +611,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .mandala-watermark-spin,
   .garland-sway,
-  .crimson-gold-text,
   .bismillah-rtl-reveal {
     animation: none;
   }
@@ -497,5 +618,9 @@ body {
   .reveal-on-scroll {
     opacity: 1;
     transform: none;
+  }
+
+  .auto-scroll-feedback {
+    transition: none;
   }
 }

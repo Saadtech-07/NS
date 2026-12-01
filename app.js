@@ -22,6 +22,14 @@
   ];
 
   const wind = { x: 0, y: 0 };
+  let autoScrollTimerId = null;
+  let autoScrollFeedbackTimerId = null;
+  let autoScrollActive = false;
+  let autoScrollFeedback = null;
+  let autoScrollScenes = [];
+  let autoScrollSceneIndex = 0;
+  let touchStartPosition = null;
+  let ignoreTouchClickUntil = 0;
 
   function strokePetal(ctx, x, y, size, rot) {
     ctx.save();
@@ -121,6 +129,8 @@
   }
 
   function runIntroSequence() {
+    hideAutoScrollFeedback();
+    stopAutoScroll();
     const overlay = document.getElementById('intro-overlay');
     const main = document.getElementById('main-content');
     const replay = document.getElementById('replay-intro');
@@ -155,8 +165,163 @@
         replay?.classList.add('visible');
         window.scrollTo(0, 0);
         initScrollReveal(true);
+        startAutoScroll(true);
       }, 950);
     }, 3000);
+  }
+
+  function showAutoScrollFeedback(isPaused) {
+    if (!autoScrollFeedback) return;
+    if (autoScrollFeedbackTimerId !== null) {
+      window.clearTimeout(autoScrollFeedbackTimerId);
+    }
+    autoScrollFeedback.textContent = isPaused ? 'Ⅱ' : '▶';
+    autoScrollFeedback.classList.add('is-visible');
+    const feedbackTimerId = window.setTimeout(() => {
+      if (autoScrollFeedbackTimerId !== feedbackTimerId) return;
+      hideAutoScrollFeedback();
+    }, 2200);
+    autoScrollFeedbackTimerId = feedbackTimerId;
+  }
+
+  function hideAutoScrollFeedback() {
+    if (!autoScrollFeedback) return;
+    if (autoScrollFeedbackTimerId !== null) {
+      window.clearTimeout(autoScrollFeedbackTimerId);
+      autoScrollFeedbackTimerId = null;
+    }
+    autoScrollFeedback.classList.remove('is-visible');
+  }
+
+  function stopAutoScroll() {
+    if (autoScrollTimerId !== null) {
+      window.clearTimeout(autoScrollTimerId);
+      autoScrollTimerId = null;
+    }
+    autoScrollActive = false;
+  }
+
+  function scheduleAutoScroll() {
+    if (!autoScrollActive) return;
+    const activeScene = autoScrollScenes[autoScrollSceneIndex];
+    if (!activeScene) return;
+    const pauseMs = Number(activeScene.dataset.pauseSeconds) * 1000;
+    autoScrollTimerId = window.setTimeout(() => {
+      autoScrollTimerId = null;
+      const nextSceneIndex = autoScrollSceneIndex + 1;
+      const nextScene = autoScrollScenes[nextSceneIndex];
+      if (!nextScene) {
+        stopAutoScroll();
+        return;
+      }
+
+      autoScrollSceneIndex = nextSceneIndex;
+      const sceneTop = nextScene.getBoundingClientRect().top + window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const nextScroll = Math.max(0, Math.min(sceneTop, maxScroll));
+      window.scrollTo({ top: nextScroll, behavior: 'smooth' });
+      autoScrollTimerId = window.setTimeout(scheduleAutoScroll, 900);
+    }, Number.isFinite(pauseMs) ? pauseMs : 3000);
+  }
+
+  function getCurrentAutoScrollSceneIndex() {
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    autoScrollScenes.forEach((scene, index) => {
+      const sceneTop = scene.getBoundingClientRect().top + window.scrollY;
+      const distance = Math.abs(sceneTop - window.scrollY);
+      if (distance < closestDistance) {
+        closestIndex = index;
+        closestDistance = distance;
+      }
+    });
+
+    return closestIndex;
+  }
+
+  function startAutoScroll(resetScene = false) {
+    stopAutoScroll();
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isMobile || prefersReducedMotion) return;
+
+    autoScrollScenes = Array.from(document.querySelectorAll('.auto-scroll-scene'));
+    autoScrollSceneIndex = resetScene ? 0 : getCurrentAutoScrollSceneIndex();
+    if (autoScrollScenes.length < 2) return;
+
+    autoScrollActive = true;
+    scheduleAutoScroll();
+  }
+
+  function pauseAutoScrollForUser(cancelScroll = true) {
+    if (!autoScrollActive) return;
+    stopAutoScroll();
+    if (cancelScroll) {
+      window.scrollTo({ top: window.scrollY, behavior: 'auto' });
+    }
+    showAutoScrollFeedback(true);
+  }
+
+  function toggleAutoScroll() {
+    if (autoScrollActive) {
+      pauseAutoScrollForUser();
+      return;
+    }
+
+    startAutoScroll();
+    if (autoScrollActive) showAutoScrollFeedback(false);
+  }
+
+  function initAutoScroll() {
+    autoScrollFeedback = document.getElementById('auto-scroll-feedback');
+    const main = document.getElementById('main-content');
+    if (!main) return;
+
+    main.addEventListener(
+      'touchstart',
+      (event) => {
+        ignoreTouchClickUntil = 0;
+        const touch = event.changedTouches[0];
+        touchStartPosition = { x: touch.clientX, y: touch.clientY };
+      },
+      { passive: true }
+    );
+
+    main.addEventListener(
+      'touchend',
+      (event) => {
+        if (!touchStartPosition) return;
+        const touch = event.changedTouches[0];
+        const moved = Math.hypot(
+          touch.clientX - touchStartPosition.x,
+          touch.clientY - touchStartPosition.y
+        ) > 12;
+        touchStartPosition = null;
+        if (!moved) return;
+        ignoreTouchClickUntil = Date.now() + 500;
+        pauseAutoScrollForUser(false);
+      },
+      { passive: true }
+    );
+    main.addEventListener('touchcancel', () => {
+      touchStartPosition = null;
+    });
+
+    main.addEventListener('click', (event) => {
+      if (Date.now() < ignoreTouchClickUntil) return;
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('a, button, input, select, textarea, [contenteditable="true"]')) return;
+      toggleAutoScroll();
+    });
+
+    ['wheel', 'keydown'].forEach((eventName) => {
+      window.addEventListener(
+        eventName,
+        pauseAutoScrollForUser,
+        { passive: true }
+      );
+    });
   }
 
   function initScrollReveal(forceRevealVisible) {
@@ -621,6 +786,7 @@
   function init() {
     initPetals();
     initCrestTransparency();
+    initAutoScroll();
     runIntroSequence();
     initScrollReveal(false);
     initCountdown();
