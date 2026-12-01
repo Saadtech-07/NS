@@ -262,9 +262,8 @@
 
   function startAutoScroll(resetScene = false) {
     stopAutoScroll();
-    const isMobile = window.matchMedia('(max-width: 767px)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isMobile || prefersReducedMotion) return;
+    if (prefersReducedMotion) return;
 
     autoScrollScenes = Array.from(document.querySelectorAll('.auto-scroll-scene'));
     autoScrollSceneIndex = resetScene ? 0 : getCurrentAutoScrollSceneIndex();

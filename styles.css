@@ -111,6 +111,16 @@ body {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
+#invite-start .invite-person-name {
+  font-size: clamp(1.0625rem, 6.4vw, 2.125rem);
+  letter-spacing: clamp(0.02em, 0.2vw, 0.1em);
+  white-space: nowrap;
+}
+
+.nikah-datetime {
+  white-space: nowrap;
+}
+
 .host-signoff .signoff-caption {
   font-size: 0.62rem;
   letter-spacing: 0.32em;
@@ -230,6 +240,10 @@ body {
     font-size: clamp(0.9rem, 4vw, 1rem);
   }
 
+  #event-scene .royal-event-card .nikah-datetime {
+    font-size: clamp(0.55rem, 3vw, 1rem);
+  }
+
   #event-scene .royal-event-card .event-venue {
     font-size: clamp(0.9rem, 4.2vw, 1rem);
   }
@@ -244,6 +258,7 @@ body {
 
   #countdown-scene .count-num {
     font-size: clamp(1.55rem, 7vw, 2rem);
+    line-height: clamp(1.55rem, 7vw, 2rem);
   }
 
   #countdown-scene .count-label {
@@ -328,12 +343,82 @@ body {
 
 @media (min-width: 768px) {
   .hero-cover {
-    padding-top: 2rem;
-    padding-bottom: 0.5rem;
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    justify-content: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .hero-cover .hero-cover-inner .crest-image {
+    width: min(28rem, 48svh);
   }
 
   .hero-scroll-hint {
     margin-top: 1.5rem;
+  }
+
+  #countdown-scene .count-num {
+    font-size: clamp(1.25rem, 4.7vw, 3.35rem);
+    line-height: clamp(1.35rem, 5.2vw, 3.75rem);
+  }
+
+  #invite-start {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: 0;
+  }
+
+  #event-scene,
+  #countdown-scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  #event-scene > section {
+    padding-bottom: 1rem;
+  }
+
+  #event-scene .mihrab-frame {
+    min-height: 0;
+    margin-bottom: 1rem;
+  }
+
+  #event-scene .royal-event-card {
+    padding-top: 2rem;
+    padding-bottom: 1.25rem;
+  }
+
+  #event-scene .event-title {
+    margin-bottom: 0.75rem;
+  }
+
+  #event-scene .event-venue {
+    margin-bottom: 1rem;
+  }
+
+  #countdown-scene > section {
+    padding-bottom: 1.5rem;
+  }
+
+  #countdown-scene .countdown-title {
+    margin-bottom: 2rem;
+  }
+
+  #countdown-scene .host-signoff {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 }
 
@@ -414,7 +499,7 @@ body {
 .count-num {
   display: block;
   font-size: clamp(1.35rem, 5.2vw, 3.75rem);
-  line-height: 1;
+  line-height: clamp(1.35rem, 5.2vw, 3.75rem);
   font-weight: 600;
 }
 
