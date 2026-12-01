@@ -49,9 +49,12 @@
     const canvas = document.getElementById('petals-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    if (!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     let petals = [];
     let w = 0;
     let h = 0;
+    let animationFrameId = null;
 
     function resize() {
       w = canvas.width = window.innerWidth;
@@ -74,9 +77,11 @@
       });
     }
 
-    function frame(t) {
+    function frame() {
+      animationFrameId = null;
+      if (document.hidden) return;
+
       ctx.clearRect(0, 0, w, h);
-      const time = t * 0.001;
 
       for (const p of petals) {
         p.sway += 0.008;
@@ -99,11 +104,26 @@
         strokePetal(ctx, p.x, p.y, p.size, p.rot);
         ctx.restore();
       }
-      requestAnimationFrame(frame);
+      animationFrameId = requestAnimationFrame(frame);
+    }
+
+    function stopAnimation() {
+      if (animationFrameId === null) return;
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+
+    function updateAnimationVisibility() {
+      if (document.hidden) {
+        stopAnimation();
+      } else if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(frame);
+      }
     }
 
     resize();
     window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', updateAnimationVisibility);
 
     window.addEventListener(
       'mousemove',
@@ -125,7 +145,7 @@
       );
     }
 
-    requestAnimationFrame(frame);
+    updateAnimationVisibility();
   }
 
   function runIntroSequence() {
@@ -180,7 +200,7 @@
     const feedbackTimerId = window.setTimeout(() => {
       if (autoScrollFeedbackTimerId !== feedbackTimerId) return;
       hideAutoScrollFeedback();
-    }, 2200);
+    }, 500);
     autoScrollFeedbackTimerId = feedbackTimerId;
   }
 

@@ -140,8 +140,11 @@ body {
 /* Mobile: full-screen crest cover after Bismillah — scroll for invitation */
 @media (max-width: 767px) {
   .hero-cover {
+    height: 100vh;
     height: 100svh;
+    min-height: 100vh;
     min-height: 100svh;
+    max-height: 100vh;
     max-height: 100svh;
     padding-top: max(1rem, env(safe-area-inset-top));
     padding-bottom: 0;
@@ -172,6 +175,7 @@ body {
     flex-direction: column;
     justify-content: center;
     box-sizing: border-box;
+    min-height: 100vh;
     min-height: 100svh;
     padding-bottom: 0;
   }
@@ -182,6 +186,7 @@ body {
     flex-direction: column;
     justify-content: center;
     box-sizing: border-box;
+    min-height: 100vh;
     min-height: 100svh;
   }
 
