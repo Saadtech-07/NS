@@ -214,24 +214,110 @@ body {
 
   #event-scene .event-actions .pill-btn {
     padding: 0.65rem 0.8rem;
-    font-size: 0.58rem;
+    font-size: clamp(0.65rem, 3vw, 0.75rem);
     letter-spacing: 0.12em;
+  }
+
+  #event-scene .insha-allah-heading {
+    font-size: clamp(1rem, 4vw, 1.15rem);
+  }
+
+  #event-scene .royal-event-card .event-title-rule {
+    font-size: clamp(1.15rem, 5vw, 1.3rem);
+  }
+
+  #event-scene .royal-event-card .event-datetime {
+    font-size: clamp(0.9rem, 4vw, 1rem);
+  }
+
+  #event-scene .royal-event-card .event-venue {
+    font-size: clamp(0.9rem, 4.2vw, 1rem);
+  }
+
+  #countdown-scene > section > p:first-child {
+    font-size: clamp(0.65rem, 3vw, 0.8rem);
+  }
+
+  #countdown-scene .countdown-title {
+    font-size: clamp(1.625rem, 7vw, 1.875rem);
+  }
+
+  #countdown-scene .count-num {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+  }
+
+  #countdown-scene .count-label {
+    font-size: clamp(0.65rem, 2.9vw, 0.75rem);
+  }
+
+  #countdown-scene .count-sep {
+    font-size: clamp(1.15rem, 4vw, 1.4rem);
+  }
+
+  #countdown-scene .countdown-date {
+    font-size: clamp(0.8rem, 3.8vw, 0.9rem);
+  }
+
+  #countdown-scene .calendar-main-btn {
+    font-size: clamp(0.7rem, 3vw, 0.78rem);
+  }
+
+  #countdown-scene .host-signoff .signoff-caption {
+    font-size: clamp(0.68rem, 3vw, 0.78rem);
   }
 
 }
 
 @media (max-width: 767px) and (max-height: 740px) {
+  #event-scene > div:first-child {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  #event-scene > div:nth-child(2) svg {
+    height: 1.5rem;
+  }
+
+  #event-scene > section {
+    padding-bottom: 0.5rem;
+  }
+
+  #event-scene .mihrab-frame {
+    margin-bottom: 0.5rem;
+  }
+
+  #event-scene .royal-event-card {
+    padding-top: 1.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  #event-scene .event-title {
+    margin-bottom: 0.5rem;
+  }
+
+  #event-scene .event-datetime {
+    margin-bottom: 0.5rem;
+  }
+
+  #event-scene .event-venue {
+    margin-bottom: 0.5rem;
+  }
+
+  #event-scene .event-actions .pill-btn {
+    padding: 0.45rem 0.55rem;
+  }
+
   #countdown-scene > section {
-    padding-bottom: 4rem;
+    padding-bottom: 3.5rem;
   }
 
   #countdown-scene .countdown-title {
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
 
   #countdown-scene .countdown-date,
   #countdown-scene .countdown-calendar {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
 
   #countdown-scene .host-signoff {
