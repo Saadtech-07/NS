@@ -515,13 +515,14 @@ body {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-.event-datetime {
+.royal-event-card .event-datetime {
+  color: #5b1020;
   font-weight: 600;
 }
 
-.event-venue {
+.royal-event-card .event-venue {
   color: #392722;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @media (min-width: 640px) {
